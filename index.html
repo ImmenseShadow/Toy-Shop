@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Toy Shop</title>
+</head>
+<body>
+<section id="tab-section">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="home">Home</button>
+    <a href="about.html" class="tab-btn">About</a>
+    <button class="tab-btn" data-tab="contact">Contact</button>
+  </div>
+</section>
+
+<div id="redirect-overlay">
+      <span class="conveyor" role="status">
+        <span class="track" aria-hidden="true">░░░░░░░░░░</span>
+        <span class="block b1" aria-hidden="true">█</span>
+        <span class="block b2" aria-hidden="true">▓</span>
+        <span class="block b3" aria-hidden="true">▒</span>
+      </span>
+  <p>Opening video...</p>
+</div>
+
+<div id="home" class="tab-panel active">
+  <div class="search-wrap">
+    <input type="text" id="search-bar" placeholder="Search updates..." />
+  </div>
+
+  <section id="news-section">
+    <h2>Latest Updates</h2>
+
+    <div class="card-container">
+      <div class="card" data-id="1" data-title="News Title One">
+        <span class="tag">ALERT</span>
+        <h3>News Title One</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>19 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="2" data-title="News Title Two">
+        <span class="tag">INFO</span>
+        <h3>News Title Two</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>20 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="3" data-title="News Title Three">
+        <span class="tag">UPDATE</span>
+        <h3>News Title Three</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>21 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="4" data-title="News Title Four">
+        <span class="tag">ALERT</span>
+        <h3>News Title Four</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>19 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="5" data-title="News Title Five">
+        <span class="tag">INFO</span>
+        <h3>News Title Five</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>20 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="6" data-title="News Title Six">
+        <span class="tag">UPDATE</span>
+        <h3>News Title Six</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>21 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="7" data-title="News Title Seven">
+        <span class="tag">UPDATE</span>
+        <h3>News Title Seven</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>21 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+      <div class="card" data-id="8" data-title="News Title Eight">
+        <span class="tag">UPDATE</span>
+        <h3>News Title Eight</h3>
+        <p>Short summary of the update goes here.</p>
+        <small>21 Oct 2026</small><br />
+        <button>Read more</button>
+      </div>
+    </div>
+
+    <button id="load-more">Load more</button>
+  </section>
+</div>
+
+<div id="contact" class="tab-panel">Contact content</div>
+
+<script src="script.js"></script>
+</body>
+</html>

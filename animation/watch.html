@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>News</title>
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="../index.html">&larr; Back to news</a>
+  <span class="brand">Toy Shop News</span>
+  <span></span>
+</div>
+
+<div class="layout">
+  <main class="panel article">
+    <span class="tag" id="tag">UPDATE</span>
+    <h1 id="headline">Loading...</h1>
+
+    <div class="byline">
+      <span id="author">By Newsroom</span>
+      <span id="date"></span>
+      <span id="views"></span>
+    </div>
+
+    <div class="player">
+      <video id="main-video" controls autoplay muted playsinline></video>
+      <div class="no-video" id="no-video">Video not available yet</div>
+    </div>
+
+    <div class="actions">
+      <button id="like-btn">Like</button>
+      <button id="share-btn">Share</button>
+    </div>
+
+    <p class="summary" id="summary"></p>
+
+    <div class="body" id="body"></div>
+
+    <section class="comments">
+      <h3>Comments</h3>
+      <div class="comment-form">
+        <input type="text" id="comment-input" placeholder="Add a comment..." />
+        <button id="comment-btn">Post</button>
+      </div>
+      <div id="comment-list">
+        <div class="comment">
+          <div class="avatar"></div>
+          <div><strong>Reader</strong> <small>2 hours ago</small><br>Great update, thanks for sharing.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="panel sidebar">
+    <h2>More news</h2>
+    <div id="related"></div>
+  </aside>
+</div>
+
+<script src="watch.js"></script>
+
+</body>
+</html>

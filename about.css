@@ -1,0 +1,335 @@
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('fonts/Ananse-Regular-4.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'MyCustomFont', sans-serif;
+}
+
+html,
+body {
+    overflow-x: hidden;
+    color: #e6f1ff;
+}
+
+body {
+    background: url("CyberWorld.jpg") no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* Navigation */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1050px;
+    margin: 20px auto 0;
+    padding: 14px 24px;
+    background: rgba(5, 8, 15, 0.88);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 200, 0.25);
+    border-radius: 12px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #00ffc8;
+}
+
+.top-nav nav {
+    display: flex;
+    gap: 16px;
+}
+
+.top-nav a {
+    color: #e6f1ff;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.top-nav a:hover,
+.top-nav a.active {
+    background: #00ffc8;
+    color: #0a0f19;
+}
+
+/* Main Layout */
+.container {
+    max-width: 1050px;
+    margin: 24px auto 50px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.glass-panel {
+    padding: 30px 26px;
+    background: rgba(5, 8, 15, 0.86);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 200, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.1);
+}
+
+.tag {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #0a0f19;
+    background: #00ffc8;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.pulse-tag {
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+h1, h2 {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #00ffc8;
+    text-shadow: 0 0 10px rgba(0, 255, 200, 0.5);
+    margin-bottom: 12px;
+}
+
+.lead {
+    color: #cdd9e5;
+    line-height: 1.6;
+    max-width: 780px;
+    margin-bottom: 24px;
+}
+
+/* Mission Cards */
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.mission-card {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 4px solid #00ffc8;
+    border-radius: 10px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.mission-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 255, 200, 0.2);
+}
+
+.mission-card h3 {
+    color: #00ffc8;
+    margin-bottom: 8px;
+}
+
+.mission-card p {
+    color: #8fa3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Live Monitor Controls */
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.view-switcher {
+    display: flex;
+    gap: 8px;
+}
+
+.switch-btn {
+    padding: 8px 14px;
+    background: rgba(10, 15, 25, 0.9);
+    color: #e6f1ff;
+    border: 1px solid rgba(0, 255, 200, 0.4);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.switch-btn.active {
+    background: #00ffc8;
+    color: #0a0f19;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Stats Bar */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-item {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 200, 0.2);
+    border-radius: 8px;
+}
+
+.stat-item small {
+    display: block;
+    color: #8fa3b8;
+    font-size: 0.75rem;
+    margin-bottom: 4px;
+}
+
+.stat-item strong {
+    font-size: 1.2rem;
+    color: #00ffc8;
+}
+
+.stat-item strong.warn {
+    color: #ff4d6d;
+}
+
+/* Radar & Log */
+.radar-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 780px) {
+    .radar-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+#attack-canvas {
+    width: 100%;
+    height: 320px;
+    background: #060a12;
+    border: 1px solid rgba(0, 255, 200, 0.3);
+    border-radius: 10px;
+}
+
+.log-panel {
+    background: #060a12;
+    border: 1px solid rgba(0, 255, 200, 0.3);
+    border-radius: 10px;
+    padding: 14px;
+    height: 320px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.log-panel h3 {
+    font-size: 0.95rem;
+    color: #00ffc8;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 200, 0.2);
+    padding-bottom: 6px;
+}
+
+#attack-log {
+    list-style: none;
+    font-family: monospace;
+    font-size: 0.82rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+#attack-log li {
+    font-family: monospace;
+    padding: 6px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid #ff4d6d;
+    border-radius: 4px;
+    color: #cdd9e5;
+}
+
+#attack-log li span {
+    font-family: monospace;
+    color: #00ffc8;
+}
+
+/* Iframe Embed */
+#embed-view iframe {
+    width: 100%;
+    height: 450px;
+    border: 1px solid rgba(0, 255, 200, 0.35);
+    border-radius: 10px;
+    background: #060a12;
+}
+
+.attribution {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #8fa3b8;
+}
+
+.attribution a {
+    color: #00ffc8;
+}
+
+/* External Buttons */
+.external-maps {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.external-maps span {
+    color: #8fa3b8;
+    font-size: 0.9rem;
+    margin-right: 4px;
+}
+
+.cyber-btn {
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    color: #00ffc8;
+    text-decoration: none;
+    border: 1px solid #00ffc8;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.cyber-btn:hover {
+    background: #00ffc8;
+    color: #0a0f19;
+}

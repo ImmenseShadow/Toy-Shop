@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Cyberspace Threat Hub</title>
+    <link rel="stylesheet" href="about.css" />
+</head>
+<body>
+
+<!-- Navigation -->
+<header class="top-nav">
+    <div class="logo">CYBER<span>SPACE</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- About Section -->
+    <section class="glass-panel">
+        <span class="tag">SYSTEM BRIEFING</span>
+        <h1>About This Platform</h1>
+        <p class="lead">
+            Welcome to our Cyberspace Intelligence Hub—a centralized portal built to track emerging vulnerabilities, cyber defense trends, and real-time global threat telemetry.
+        </p>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <h3>01 // Threat Awareness</h3>
+                <p>Curating verified cybersecurity news, zero-day alerts, and network defense insights in one clean interface.</p>
+            </div>
+            <div class="mission-card">
+                <h3>02 // Live Telemetry</h3>
+                <p>Visualizing active attack vectors, DDoS surges, and malicious packet flows across global nodes.</p>
+            </div>
+            <div class="mission-card">
+                <h3>03 // Cyber Resilience</h3>
+                <p>Empowering analysts, students, and defenders with accessible tools to understand modern cyber warfare.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Cyber Attacks Section -->
+    <section class="glass-panel" id="live-attacks">
+        <div class="section-header">
+            <div>
+                <span class="tag pulse-tag">● LIVE TELEMETRY</span>
+                <h2>Global Cyber Attack Monitor</h2>
+            </div>
+            <div class="view-switcher">
+                <button class="switch-btn active" data-view="radar">Built-in Live Radar</button>
+                <button class="switch-btn" data-view="embed">External Threat Map</button>
+            </div>
+        </div>
+
+        <!-- Mode A: Guaranteed Local Interactive Attack Radar + Live Feed -->
+        <div id="radar-view" class="monitor-box">
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <small>ATTACKS DETECTED (SESSION)</small>
+                    <strong id="attack-counter">1,428</strong>
+                </div>
+                <div class="stat-item">
+                    <small>TOP VECTOR</small>
+                    <strong id="top-vector">DDoS / SYN Flood</strong>
+                </div>
+                <div class="stat-item">
+                    <small>THREAT LEVEL</small>
+                    <strong class="warn">ELEVATED</strong>
+                </div>
+            </div>
+
+            <div class="radar-layout">
+                <canvas id="attack-canvas"></canvas>
+                <div class="log-panel">
+                    <h3>Live Packet Intercepts</h3>
+                    <ul id="attack-log"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode B: Embedded Live Map -->
+        <div id="embed-view" class="monitor-box hidden">
+            <iframe
+                    src="https://cyberattackmap.net/"
+                    title="Live Cyber Attack Map"
+                    loading="lazy"
+                    referrerpolicy="no-referrer">
+            </iframe>
+            <p class="attribution">
+                Map telemetry provided by <a href="https://cyberattackmap.net/" target="_blank" rel="noopener">CyberAttackMap.net</a>.
+            </p>
+        </div>
+
+        <!-- External Threat Map Launchers -->
+        <div class="external-maps">
+            <span>Open Full-Screen Intelligence Feeds:</span>
+            <a href="https://livethreatmap.radware.com/" target="_blank" rel="noopener" class="cyber-btn">Radware Live Map ↗</a>
+            <a href="https://threatmap.checkpoint.com/" target="_blank" rel="noopener" class="cyber-btn">Check Point ThreatCloud ↗</a>
+            <a href="https://cybermap.kaspersky.com/" target="_blank" rel="noopener" class="cyber-btn">Kaspersky Cybermap ↗</a>
+        </div>
+    </section>
+
+</main>
+
+<script src="about.js"></script>
+</body>
+</html>

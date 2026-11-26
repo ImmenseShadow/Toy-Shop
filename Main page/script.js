@@ -2,14 +2,20 @@
 const tabButtons = document.querySelectorAll('.tab-btn');
 const tabPanels = document.querySelectorAll('.tab-panel');
 
-tabButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    tabButtons.forEach(b => b.classList.remove('active'));
-    tabPanels.forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.tab).classList.add('active');
-  });
+function showTab(name) {
+  const panel = document.getElementById(name);
+  if (!panel) return;
+  tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  tabPanels.forEach(p => p.classList.toggle('active', p === panel));
+}
+
+// Only buttons switch tabs; links (Features, About) navigate normally
+document.querySelectorAll('button.tab-btn[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => showTab(btn.dataset.tab));
 });
+
+// Open the Contact tab when arriving via index.html#contact
+if (location.hash === '#contact') showTab('contact');
 
 // Cards, load more, and search
 const allCards = document.querySelectorAll('#news-section .card');

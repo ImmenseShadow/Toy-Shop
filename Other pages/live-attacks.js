@@ -29,15 +29,15 @@ let totalAttacks = 1428;
 const activeArcs = [];
 
 const nodes = [
-    { name: "US-East", x: 0.24, y: 0.38 },
-    { name: "US-West", x: 0.15, y: 0.36 },
-    { name: "EU-Central", x: 0.50, y: 0.30 },
-    { name: "UK-Node", x: 0.46, y: 0.27 },
-    { name: "West-Africa", x: 0.48, y: 0.56 },
-    { name: "East-Asia", x: 0.80, y: 0.38 },
-    { name: "SG-Hub", x: 0.76, y: 0.58 },
-    { name: "AU-South", x: 0.84, y: 0.76 },
-    { name: "BR-East", x: 0.33, y: 0.68 }
+    { name: "US-East", lon: -77, lat: 39 },
+    { name: "US-West", lon: -122, lat: 37 },
+    { name: "EU-Central", lon: 10, lat: 50 },
+    { name: "UK-Node", lon: -0.1, lat: 51.5 },
+    { name: "West-Africa", lon: -0.2, lat: 5.6 },
+    { name: "East-Asia", lon: 121, lat: 31 },
+    { name: "SG-Hub", lon: 103.8, lat: 1.35 },
+    { name: "AU-South", lon: 151, lat: -34 },
+    { name: "BR-East", lon: -46.6, lat: -23.5 }
 ];
 
 const attackTypes = [
@@ -55,6 +55,32 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
+// Equirectangular projection, fitted and centred in the canvas (lat 80 to -58)
+const LAT_TOP = 80, LAT_BOTTOM = -58;
+function project(lon, lat) {
+    const scale = Math.min(canvas.width / 360, canvas.height / (LAT_TOP - LAT_BOTTOM));
+    const offX = (canvas.width - 360 * scale) / 2;
+    const offY = (canvas.height - (LAT_TOP - LAT_BOTTOM) * scale) / 2;
+    return { x: offX + (lon + 180) * scale, y: offY + (LAT_TOP - lat) * scale };
+}
+
+function drawMap() {
+    ctx.beginPath();
+    WORLD_LAND.forEach((ring) => {
+        ring.forEach(([lon, lat], i) => {
+            const p = project(lon, lat);
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+    });
+    ctx.fillStyle = "rgba(0, 255, 200, 0.10)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(0, 255, 200, 0.45)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+}
+
 function spawnAttack() {
     const src = nodes[Math.floor(Math.random() * nodes.length)];
     let dst = nodes[Math.floor(Math.random() * nodes.length)];
@@ -70,12 +96,10 @@ function spawnAttack() {
         progress: 0
     });
 
-    // Update stats
     totalAttacks++;
     counterEl.textContent = totalAttacks.toLocaleString();
     vectorEl.textContent = threat.type;
 
-    // Append to live log
     const now = new Date().toTimeString().split(" ")[0];
     const li = document.createElement("li");
     li.style.borderLeftColor = threat.color;
@@ -107,15 +131,13 @@ function drawGrid() {
 }
 
 function animate() {
-    ctx.fillStyle = "rgba(6, 10, 18, 0.25)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     drawGrid();
+    drawMap();
 
-    // Draw network nodes
     nodes.forEach((node) => {
-        const nx = node.x * canvas.width;
-        const ny = node.y * canvas.height;
+        const { x: nx, y: ny } = project(node.lon, node.lat);
 
         ctx.beginPath();
         ctx.arc(nx, ny, 4, 0, Math.PI * 2);
@@ -127,15 +149,12 @@ function animate() {
         ctx.fillText(node.name, nx + 7, ny + 4);
     });
 
-    // Draw attack arcs
     for (let i = activeArcs.length - 1; i >= 0; i--) {
         const arc = activeArcs[i];
         arc.progress += 0.02;
 
-        const sx = arc.src.x * canvas.width;
-        const sy = arc.src.y * canvas.height;
-        const dx = arc.dst.x * canvas.width;
-        const dy = arc.dst.y * canvas.height;
+        const { x: sx, y: sy } = project(arc.src.lon, arc.src.lat);
+        const { x: dx, y: dy } = project(arc.dst.lon, arc.dst.lat);
 
         const cx = (sx + dx) / 2;
         const cy = Math.min(sy, dy) - 55;
@@ -150,7 +169,6 @@ function animate() {
         ctx.fill();
 
         if (arc.progress >= 1) {
-            // Impact ring
             ctx.beginPath();
             ctx.arc(dx, dy, 10, 0, Math.PI * 2);
             ctx.strokeStyle = arc.color;

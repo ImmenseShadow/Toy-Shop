@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Main%20page/style.css" />
+  <title>Toy Shop | Live Cyber Attacks</title>
+</head>
+<body>
+<section id="tab-section">
+  <div class="tabs">
+    <a href="../Main%20page/index.html" class="tab-btn">Home</a>
+    <a href="features.html" class="tab-btn active">Features</a>
+    <a href="about.html" class="tab-btn">About</a>
+    <a href="../Main%20page/index.html#contact" class="tab-btn">Contact</a>
+  </div>
+</section>
+
+<main class="page-container">
+  <section class="glass-panel" id="live-attacks">
+    <div class="breadcrumb">
+      <a href="features.html">← Back to Features</a>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <span class="tag pulse-tag">● LIVE TELEMETRY</span>
+        <h1>Global Cyber Attack Monitor</h1>
+      </div>
+      <div class="view-switcher">
+        <button class="switch-btn active" data-view="radar">Built-in Live Radar</button>
+        <button class="switch-btn" data-view="embed">External Threat Map</button>
+      </div>
+    </div>
+
+    <!-- Mode A: Built-in Interactive Attack Radar + Live Feed -->
+    <div id="radar-view" class="monitor-box">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <small>ATTACKS DETECTED (SESSION)</small>
+          <strong id="attack-counter">1,428</strong>
+        </div>
+        <div class="stat-item">
+          <small>TOP VECTOR</small>
+          <strong id="top-vector">DDoS / SYN Flood</strong>
+        </div>
+        <div class="stat-item">
+          <small>THREAT LEVEL</small>
+          <strong class="warn">ELEVATED</strong>
+        </div>
+      </div>
+
+      <div class="radar-layout">
+        <canvas id="attack-canvas"></canvas>
+        <div class="log-panel">
+          <h3>Live Packet Intercepts</h3>
+          <ul id="attack-log"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode B: Embedded Live Map -->
+    <div id="embed-view" class="monitor-box hidden">
+      <iframe
+              src="https://cyberattackmap.net"
+              title="Live Cyber Attack Map"
+              loading="lazy"
+              referrerpolicy="no-referrer">
+      </iframe>
+      <p class="attribution">
+        Map telemetry provided by <a href="https://cyberattackmap.net" target="_blank" rel="noopener">CyberAttackMap.net</a>.
+      </p>
+    </div>
+
+    <!-- Full-screen External Threat Maps -->
+    <div class="external-maps">
+      <span>Full-Screen Intelligence Feeds:</span>
+      <a href="https://livethreatmap.radware.com" target="_blank" rel="noopener" class="cyber-btn">Radware Live Map ↗</a>
+      <a href="https://threatmap.checkpoint.com" target="_blank" rel="noopener" class="cyber-btn">Check Point ThreatCloud ↗</a>
+      <a href="https://cybermap.kaspersky.com" target="_blank" rel="noopener" class="cyber-btn">Kaspersky Cybermap ↗</a>
+    </div>
+  </section>
+</main>
+
+<script src="world-map.js"></script>
+<script src="live-attacks.js"></script>
+</body>
+</html>
